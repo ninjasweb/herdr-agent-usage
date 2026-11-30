@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/fsutil"
+	"github.com/ninjasweb/herdr-agent-usage/internal/fsutil"
 )
 
 const (

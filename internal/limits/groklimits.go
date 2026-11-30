@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/planlabels"
+	"github.com/ninjasweb/herdr-agent-usage/internal/planlabels"
 )
 
 // GrokAuthEntry is one auth.json entry.

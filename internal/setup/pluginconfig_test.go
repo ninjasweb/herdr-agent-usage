@@ -9,7 +9,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
 )
 
 func TestParsePluginConfigTOML_Defaults(t *testing.T) {

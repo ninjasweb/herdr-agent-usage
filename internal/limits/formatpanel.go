@@ -22,8 +22,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/bar"
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/bar"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
 )
 
 // PanelLayout gathers external layout dependencies (color/width/height).
@@ -82,6 +82,9 @@ func formatResetIn(ms int64) string {
 }
 
 func windowTag(w *LimitWindow, fallback string) string {
+	if w != nil && w.Tag != "" {
+		return w.Tag
+	}
 	if w == nil || w.WindowMinutes == nil {
 		return fallback
 	}

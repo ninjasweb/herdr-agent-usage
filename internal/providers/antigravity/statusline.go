@@ -22,7 +22,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
 )
 
 // Errors reported when a payload cannot produce a usable snapshot. Each one

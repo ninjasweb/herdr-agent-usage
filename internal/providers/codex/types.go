@@ -3,7 +3,7 @@
  */
 package codex
 
-import "github.com/senna-lang/herdr-agent-usage/internal/core"
+import "github.com/ninjasweb/herdr-agent-usage/internal/core"
 
 // TokenUsage is context occupancy from a Codex rollout.
 type TokenUsage struct {

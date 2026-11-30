@@ -3,7 +3,7 @@
  */
 package claude
 
-import "github.com/senna-lang/herdr-agent-usage/internal/core"
+import "github.com/ninjasweb/herdr-agent-usage/internal/core"
 
 // TranscriptUsage is the Claude assistant usage row from a transcript.
 type TranscriptUsage struct {

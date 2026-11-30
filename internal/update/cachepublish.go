@@ -10,10 +10,10 @@ package update
 import (
 	"time"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
-	"github.com/senna-lang/herdr-agent-usage/internal/herdrcli"
-	"github.com/senna-lang/herdr-agent-usage/internal/limits"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/herdrcli"
+	"github.com/ninjasweb/herdr-agent-usage/internal/limits"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers"
 )
 
 // PublishOpenPaneCaches refreshes the $cache token for every open agent pane.

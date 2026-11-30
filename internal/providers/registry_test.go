@@ -6,10 +6,28 @@ package providers
 import "testing"
 
 func TestFindProvider_Registered(t *testing.T) {
-	for _, id := range []string{"claude", "codex", "grok", "hermes", "omp", "pi", "opencode"} {
+	for _, id := range []string{"agy", "claude", "codex", "cursor", "devin", "gemini", "grok", "hermes", "kilo", "omp", "pi", "opencode"} {
 		p := FindProvider(id)
 		if p == nil || p.AgentID() != id {
 			t.Fatalf("%s: got %#v", id, p)
+		}
+	}
+}
+
+func TestFindRegistration_ResolvesIDAndAliases(t *testing.T) {
+	reg, ok := FindRegistration("antigravity")
+	if !ok || reg.Provider.AgentID() != "agy" {
+		t.Fatalf("FindRegistration(antigravity) = (%+v, %v), want agy", reg, ok)
+	}
+	if _, ok := FindRegistration("unknown-agent"); ok {
+		t.Fatal("expected unknown-agent to miss")
+	}
+}
+
+func TestRegistrations_EveryProviderHasABadgeIcon(t *testing.T) {
+	for _, r := range Registrations {
+		if r.BadgeIcon == "" {
+			t.Errorf("%s: registered with empty BadgeIcon", r.Provider.AgentID())
 		}
 	}
 }

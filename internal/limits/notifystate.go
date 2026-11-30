@@ -4,8 +4,8 @@
 package limits
 
 import (
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
-	"github.com/senna-lang/herdr-agent-usage/internal/ratelimit"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/ratelimit"
 )
 
 // NotifyProviderPrimaryLimits checks non-Claude primary windows with default

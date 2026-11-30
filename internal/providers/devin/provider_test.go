@@ -11,7 +11,7 @@ package devin
 import (
 	"testing"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/provider"
+	"github.com/ninjasweb/herdr-agent-usage/internal/provider"
 )
 
 func TestProviderResolveUsage(t *testing.T) {

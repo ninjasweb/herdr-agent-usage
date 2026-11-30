@@ -18,7 +18,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/kilo"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/kilo"
 )
 
 const nowMs int64 = 1_787_000_000_000

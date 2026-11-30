@@ -5,7 +5,7 @@
  */
 package ratelimit
 
-import "github.com/senna-lang/herdr-agent-usage/internal/core"
+import "github.com/ninjasweb/herdr-agent-usage/internal/core"
 
 // ShowNotificationFn displays a toast; returns whether it was shown.
 type ShowNotificationFn func(title, body string) bool

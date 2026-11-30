@@ -38,14 +38,14 @@ if git ls-remote --exit-code --tags origin "refs/tags/$VERSION" >/dev/null 2>&1;
   exit 1
 fi
 
-RUN_ID="$(gh run list --repo senna-lang/herdr-agent-usage --workflow CI --branch main --commit "$HEAD_SHA" --limit 1 --json databaseId --jq '.[0].databaseId')"
+RUN_ID="$(gh run list --repo ninjasweb/herdr-agent-usage --workflow CI --branch main --commit "$HEAD_SHA" --limit 1 --json databaseId --jq '.[0].databaseId')"
 if [[ -z "$RUN_ID" || "$RUN_ID" == "null" ]]; then
   echo "no CI run found for $HEAD_SHA; push main and wait for CI to start" >&2
   exit 1
 fi
 
 echo "waiting for CI run $RUN_ID on $HEAD_SHA..." >&2
-gh run watch "$RUN_ID" --repo senna-lang/herdr-agent-usage --exit-status
+gh run watch "$RUN_ID" --repo ninjasweb/herdr-agent-usage --exit-status
 
 git tag -a "$VERSION" -m "$VERSION" "$HEAD_SHA"
 git push origin "$VERSION"

@@ -16,7 +16,7 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/fsutil"
+	"github.com/ninjasweb/herdr-agent-usage/internal/fsutil"
 )
 
 const (

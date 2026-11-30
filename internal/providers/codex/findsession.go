@@ -16,8 +16,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/fsutil"
-	"github.com/senna-lang/herdr-agent-usage/internal/pathutil"
+	"github.com/ninjasweb/herdr-agent-usage/internal/fsutil"
+	"github.com/ninjasweb/herdr-agent-usage/internal/pathutil"
 )
 
 func codexHome() string {

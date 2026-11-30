@@ -22,7 +22,7 @@ jobs:
         with:
           script: |
             const pr = context.payload.pull_request;
-            const maintainer = "senna-lang";
+            const maintainer = "ninjasweb";
 
             if (pr.user.login === maintainer) {
               core.notice("Maintainer-authored PR: approval is not required.");

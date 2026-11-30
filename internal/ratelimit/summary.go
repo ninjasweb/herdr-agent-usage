@@ -8,7 +8,7 @@ import (
 	"math"
 	"strings"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
 )
 
 // FormatStatusLineSummary formats % for present windows (e.g. "5h:11% 7d:56%").

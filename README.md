@@ -1,6 +1,6 @@
 # Agent Usage
 
-[![CI](https://github.com/senna-lang/herdr-agent-usage/actions/workflows/ci.yml/badge.svg)](https://github.com/senna-lang/herdr-agent-usage/actions/workflows/ci.yml)
+[![CI](https://github.com/ninjasweb/herdr-agent-usage/actions/workflows/ci.yml/badge.svg)](https://github.com/ninjasweb/herdr-agent-usage/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Go 1.25+](https://img.shields.io/badge/Go-1.25%2B-00ADD8?logo=go&logoColor=white)
 ![herdr 0.7.5+](https://img.shields.io/badge/herdr-0.7.5%2B-6E56CF)
@@ -34,7 +34,7 @@ herdr integration install pi
 ## Install
 
 ```bash
-herdr plugin install senna-lang/herdr-agent-usage
+herdr plugin install ninjasweb/herdr-agent-usage
 # non-interactive shells (CI, coding agents) need --yes
 ```
 
@@ -47,7 +47,7 @@ herdr plugin action invoke usagebar.enable-toast
 herdr server reload-config
 ```
 
-`herdr plugin install` provisions the `usagebar` binary via the manifest's `[[build]]` hook: it builds with the local Go toolchain (≥ 1.25) when available, and otherwise downloads a prebuilt binary from [GitHub Releases](https://github.com/senna-lang/herdr-agent-usage/releases) (macOS / Linux, arm64 / amd64). `usagebar.setup` repeats this resolution as a fallback for installs predating the build hook. To build manually instead, run `make build` in the plugin root.
+`herdr plugin install` provisions the `usagebar` binary via the manifest's `[[build]]` hook: it builds with the local Go toolchain (≥ 1.25) when available, and otherwise downloads a prebuilt binary from [GitHub Releases](https://github.com/ninjasweb/herdr-agent-usage/releases) (macOS / Linux, arm64 / amd64). `usagebar.setup` repeats this resolution as a fallback for installs predating the build hook. To build manually instead, run `make build` in the plugin root.
 
 Release downloads are pinned to the version in `herdr-plugin.toml`: the binary and `SHA256SUMS` must come from that exact `v<version>` release. The installer requires `shasum` or `sha256sum` and verifies the selected file before making it executable or running it. Missing or invalid checksums, unavailable release assets, or verification failures abort installation without replacing the existing binary; a failed install hook lets Herdr retain the previous working installation. There is no automatic fallback to `latest`.
 
@@ -55,7 +55,7 @@ A release download that is SIGKILLed can leave a staging directory behind in `bi
 
 On Linux the installer also leaves every staging directory in place unless `/proc` shows its own PID namespace: `/proc/self/ns/pid` and `/proc/$$/ns/pid` must name the same namespace, and the innermost `NSpid` value in `/proc/$$/status` must be the installer's own PID. Any unreadable or malformed value skips cleanup only; the install itself still proceeds.
 
-For an unreleased checkout, install Go and run `make build` in that checkout, or select an explicit released ref with `herdr plugin install senna-lang/herdr-agent-usage --ref v<version>`. If verification fails, do not bypass it: check the release assets and retry, or build from source. These checksums detect corruption and artifact mix-ups relative to the release metadata; they do not independently authenticate a compromised publisher.
+For an unreleased checkout, install Go and run `make build` in that checkout, or select an explicit released ref with `herdr plugin install ninjasweb/herdr-agent-usage --ref v<version>`. If verification fails, do not bypass it: check the release assets and retry, or build from source. These checksums detect corruption and artifact mix-ups relative to the release metadata; they do not independently authenticate a compromised publisher.
 
 ## Update
 
@@ -70,7 +70,7 @@ That refetches the GitHub-managed checkout and runs `[[build]]` again. Running p
 On Herdr older than 0.9.4 there is no separate update command:
 
 ```bash
-herdr plugin install senna-lang/herdr-agent-usage --yes
+herdr plugin install ninjasweb/herdr-agent-usage --yes
 ```
 
 ## Let an LLM set it up

@@ -15,11 +15,11 @@ import (
 	"strings"
 
 	"github.com/BurntSushi/toml"
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/claude"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/codex"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/grok"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/opencode"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/claude"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/codex"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/grok"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/opencode"
 )
 
 // DefaultRemainingThresholds are the toast remaining-% buckets.

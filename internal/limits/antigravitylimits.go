@@ -12,9 +12,12 @@
 package limits
 
 import (
+	"fmt"
+	"math"
+	"strings"
 	"time"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/antigravity"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/antigravity"
 )
 
 // CollectAntigravityLimitsOptions injects the sessions directory for tests.
@@ -26,7 +29,10 @@ type CollectAntigravityLimitsOptions struct {
 // for both quota buckets (a rolling week); recorded here only as a display
 // hint, since ResetsAt (parsed from the payload's own reset_time) is what
 // actually drives the countdown.
-const antigravityWeeklyWindowMinutes = 10080
+const (
+	antigravityFiveHourWindowMinutes = 5 * 60
+	antigravityWeeklyWindowMinutes   = 7 * 24 * 60
+)
 
 // CollectAntigravityLimits builds a ProviderLimits from the freshest
 // Antigravity statusLine snapshot across every known session.
@@ -68,19 +74,41 @@ func CollectAntigravityLimits(nowMs int64, opts CollectAntigravityLimitsOptions)
 		pl.PlanType = &plan
 	}
 	if w, ok := snap.Quota["gemini-weekly"]; ok {
-		pl.Primary = quotaLimitWindow(w)
+		pl.Primary = quotaLimitWindow(w, antigravityWeeklyWindowMinutes, "gem")
 	}
 	if w, ok := snap.Quota["3p-weekly"]; ok {
-		pl.Secondary = quotaLimitWindow(w)
+		pl.Secondary = quotaLimitWindow(w, antigravityWeeklyWindowMinutes, "3p")
+	}
+	if w, ok := snap.Quota["gemini-5h"]; ok {
+		pl.Tertiary = quotaLimitWindow(w, antigravityFiveHourWindowMinutes, "")
+	}
+	if note := antigravityFiveHourNote(snap.Quota); note != "" {
+		pl.Note = &note
 	}
 	return pl
+}
+
+func antigravityFiveHourNote(quota map[string]antigravity.QuotaWindow) string {
+	var parts []string
+	if w, ok := quota["gemini-5h"]; ok {
+		pct := int(math.Max(0, math.Min(100, math.Round(w.RemainingFraction*100))))
+		parts = append(parts, fmt.Sprintf("gem %d%%", pct))
+	}
+	if w, ok := quota["3p-5h"]; ok {
+		pct := int(math.Max(0, math.Min(100, math.Round(w.RemainingFraction*100))))
+		parts = append(parts, fmt.Sprintf("3p (Claude/GPT) %d%%", pct))
+	}
+	if len(parts) == 0 {
+		return ""
+	}
+	return "5h: " + strings.Join(parts, " · ")
 }
 
 // quotaLimitWindow converts one statusLine quota bucket into a LimitWindow.
 // ResetsAt is parsed from the bucket's own absolute reset_time rather than
 // derived from a relative "seconds remaining" figure, which would only be
 // accurate at the instant it was captured.
-func quotaLimitWindow(w antigravity.QuotaWindow) *LimitWindow {
+func quotaLimitWindow(w antigravity.QuotaWindow, windowMinutes int, tag string) *LimitWindow {
 	used := (1 - w.RemainingFraction) * 100
 	if used < 0 {
 		used = 0
@@ -88,8 +116,8 @@ func quotaLimitWindow(w antigravity.QuotaWindow) *LimitWindow {
 	if used > 100 {
 		used = 100
 	}
-	window := LimitWindow{UsedPercentage: used}
-	minutes := antigravityWeeklyWindowMinutes
+	window := LimitWindow{UsedPercentage: used, Tag: tag}
+	minutes := windowMinutes
 	window.WindowMinutes = &minutes
 	if t, err := time.Parse(time.RFC3339, w.ResetTime); err == nil {
 		resetsAt := t.Unix()

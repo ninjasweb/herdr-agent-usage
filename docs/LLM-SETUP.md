@@ -87,11 +87,11 @@ herdr integration install kilo
 
 First inspect the current state with `herdr plugin list`:
 
-- If `usagebar` is already installed from `senna-lang/herdr-agent-usage` and
+- If `usagebar` is already installed from `ninjasweb/herdr-agent-usage` and
   the user did not ask to update, skip reinstall and go to step 3.
 - If they asked to update a GitHub-managed install: on Herdr 0.9.4+ run
   `herdr plugin update usagebar --yes`; on older Herdr reinstall with
-  `herdr plugin install senna-lang/herdr-agent-usage --yes`. Locally linked
+  `herdr plugin install ninjasweb/herdr-agent-usage --yes`. Locally linked
   trees are not updated by `plugin update` — rebuild those with `make build`.
 - **Plugin-id collision:** if a *different* plugin already claims the id
   `usagebar` (e.g. a locally linked dev tree or a self-made compatible
@@ -107,7 +107,7 @@ Then install. `--yes` is **required** whenever stdin is not interactive —
 which is the case when an agent runs this command:
 
 ```bash
-herdr plugin install senna-lang/herdr-agent-usage --yes
+herdr plugin install ninjasweb/herdr-agent-usage --yes
 ```
 
 Verify:
@@ -148,7 +148,7 @@ failure. Install `shasum` or `sha256sum` if needed; never run an unverified
 download or substitute `latest`. For an unreleased checkout, install Go and
 run `make build` from the plugin root (resolve the path via `herdr plugin
 list`), or install an explicit released ref with
-`herdr plugin install senna-lang/herdr-agent-usage --ref v<version>`.
+`herdr plugin install ninjasweb/herdr-agent-usage --ref v<version>`.
 For download access errors, repair network access or authenticate `gh`,
 then retry. A failed install hook preserves the previous working install.
 Re-invoke `usagebar.setup` once the binary is available.
@@ -284,7 +284,7 @@ Summarize in plain language:
 ## Reference
 
 - Plugin id: `usagebar`  
-- Install: `herdr plugin install senna-lang/herdr-agent-usage --yes`
+- Install: `herdr plugin install ninjasweb/herdr-agent-usage --yes`
 - Update (Herdr 0.9.4+): `herdr plugin update usagebar --yes`
 - Docs: repository `README.md`  
 - Safe toast enable: `herdr plugin action invoke usagebar.enable-toast`  

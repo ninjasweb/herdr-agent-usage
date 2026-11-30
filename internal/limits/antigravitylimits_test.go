@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/antigravity"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/antigravity"
 )
 
 func TestCollectAntigravityLimits_NoSnapshot(t *testing.T) {
@@ -117,5 +117,34 @@ func TestCollectAntigravityLimits_MissingBucketLeavesWindowNil(t *testing.T) {
 	}
 	if got.Secondary == nil {
 		t.Fatal("Secondary = nil, want the present 3p-weekly bucket")
+	}
+}
+
+func TestCollectAntigravityLimits_TagsAndFiveHourWindows(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "sessions")
+	if err := antigravity.WriteSnapshot(dir, antigravity.Snapshot{
+		SessionID: "a",
+		Quota: map[string]antigravity.QuotaWindow{
+			"gemini-weekly": {RemainingFraction: 0.75, ResetTime: "2026-09-22T10:06:55Z"},
+			"3p-weekly":     {RemainingFraction: 0.50, ResetTime: "2026-09-22T10:11:18Z"},
+			"gemini-5h":     {RemainingFraction: 0.80, ResetTime: "2026-09-16T15:00:00Z"},
+			"3p-5h":         {RemainingFraction: 0.60, ResetTime: "2026-09-16T15:00:00Z"},
+		},
+		UpdatedAtMs: 1000,
+	}); err != nil {
+		t.Fatalf("seed: %v", err)
+	}
+	got := CollectAntigravityLimits(1000, CollectAntigravityLimitsOptions{SessionsDir: dir})
+	if got.Primary == nil || got.Primary.Tag != "gem" {
+		t.Fatalf("Primary = %+v, want Tag=gem", got.Primary)
+	}
+	if got.Secondary == nil || got.Secondary.Tag != "3p" {
+		t.Fatalf("Secondary = %+v, want Tag=3p", got.Secondary)
+	}
+	if got.Tertiary == nil || int(got.Tertiary.UsedPercentage+0.5) != 20 {
+		t.Fatalf("Tertiary = %+v, want 20%% used", got.Tertiary)
+	}
+	if got.Note == nil || *got.Note != "5h: gem 80% · 3p (Claude/GPT) 60%" {
+		t.Fatalf("Note = %v, want 5h summary", got.Note)
 	}
 }

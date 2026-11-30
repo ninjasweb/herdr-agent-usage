@@ -14,7 +14,7 @@ package antigravity
 import (
 	"time"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/provider"
+	"github.com/ninjasweb/herdr-agent-usage/internal/provider"
 )
 
 // Provider is the Antigravity CLI UsageProvider.

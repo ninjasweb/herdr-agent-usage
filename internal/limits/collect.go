@@ -8,10 +8,11 @@ package limits
 import (
 	"path/filepath"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/antigravity"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/devin"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/kilo"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/opencode"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/antigravity"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/devin"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/gemini"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/kilo"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/opencode"
 )
 
 // LimitsCollector fetches one provider's rate-limit snapshot.
@@ -57,6 +58,8 @@ type CollectOptions struct {
 	// Devin likewise keeps one login per machine (credentials.toml), so it is
 	// a single injectable collector too.
 	Devin LimitsCollector
+	// Gemini CLI keeps one OAuth login per machine (~/.gemini/oauth_creds.json).
+	Gemini LimitsCollector
 	// Attach activity after collection (injectable for tests).
 	Attach func(providers []ProviderLimits, nowMs int64) []ProviderLimits
 	// Only restricts collection to these provider ids (nil = all providers).
@@ -158,6 +161,9 @@ func DefaultCollectOptions() CollectOptions {
 		Devin: func(_ *string, nowMs int64) ProviderLimits {
 			return CollectDevinLimits(nowMs, CollectDevinLimitsOptions{})
 		},
+		Gemini: func(_ *string, nowMs int64) ProviderLimits {
+			return CollectGeminiLimits(nowMs, CollectGeminiLimitsOptions{})
+		},
 	}
 }
 
@@ -187,6 +193,11 @@ var singleCollectorQuotaSpecs = []struct {
 		id:    devin.Provider.AgentID(),
 		label: "Devin",
 		field: func(o CollectOptions) LimitsCollector { return o.Devin },
+	},
+	{
+		id:    gemini.Provider.AgentID(),
+		label: "Gemini CLI",
+		field: func(o CollectOptions) LimitsCollector { return o.Gemini },
 	},
 }
 

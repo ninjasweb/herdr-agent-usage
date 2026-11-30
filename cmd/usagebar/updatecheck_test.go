@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/updatecheck"
+	"github.com/ninjasweb/herdr-agent-usage/internal/updatecheck"
 )
 
 // updateCheckSpy stands in for updatecheck.Run, recording each invocation and

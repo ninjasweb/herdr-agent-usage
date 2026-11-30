@@ -16,7 +16,7 @@
 package limits
 
 import (
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/kilo"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/kilo"
 )
 
 // collectKiloAPIUsage builds one block per pay-as-you-go backend a Kilo pane is

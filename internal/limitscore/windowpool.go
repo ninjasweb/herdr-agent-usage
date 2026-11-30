@@ -28,9 +28,9 @@ import (
 	"strconv"
 	"strings"
 
-	providercontract "github.com/senna-lang/herdr-agent-usage/internal/provider"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/omp"
+	providercontract "github.com/ninjasweb/herdr-agent-usage/internal/provider"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/omp"
 )
 
 // AccountWindows is one agent's observation of one account's windows.

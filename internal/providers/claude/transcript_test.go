@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
 )
 
 func assistantLine(isSidechain bool, model string, usage map[string]int) string {

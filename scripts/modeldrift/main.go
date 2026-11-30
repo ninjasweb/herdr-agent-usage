@@ -26,7 +26,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/claude"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/claude"
 )
 
 const defaultLiteLLMURL = "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"

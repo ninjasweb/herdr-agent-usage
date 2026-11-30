@@ -4,7 +4,7 @@
 package claude
 
 import (
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
 )
 
 // ToContextUsage maps TranscriptUsage to core.ContextUsage.

@@ -13,8 +13,8 @@ package hermes
 import (
 	"strings"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
-	"github.com/senna-lang/herdr-agent-usage/internal/provider"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/provider"
 )
 
 type usageProvider struct{}

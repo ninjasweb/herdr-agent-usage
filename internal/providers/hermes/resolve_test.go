@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
-	"github.com/senna-lang/herdr-agent-usage/internal/provider"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/provider"
 	_ "modernc.org/sqlite"
 )
 

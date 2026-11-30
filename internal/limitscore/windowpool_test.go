@@ -14,7 +14,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/omp"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/omp"
 )
 
 // Observed on-disk shapes. One real account reaches usage_history under

@@ -8,7 +8,7 @@ import (
 	"math"
 	"strings"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
 )
 
 // ExtractLatestUsageFromLines walks lines from the end and returns the most

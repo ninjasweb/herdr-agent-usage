@@ -27,6 +27,9 @@ type LimitWindow struct {
 	ResetsAt *int64 `json:"resetsAt,omitempty"`
 	// WindowMinutes hints the window length for display labels.
 	WindowMinutes *int `json:"windowMinutes,omitempty"`
+	// Tag overrides the duration-derived display label (e.g. "5h", "7d") when
+	// a provider exposes distinct quota buckets that share the same duration.
+	Tag string `json:"tag,omitempty"`
 	// RunOut projection from the recent-pace history pass. Nil when there is
 	// not enough history, the pace is flat/negative, or it holds until reset.
 	RunOut *RunOutEstimate `json:"runOut,omitempty"`

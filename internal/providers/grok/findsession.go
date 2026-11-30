@@ -20,7 +20,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/pathutil"
+	"github.com/ninjasweb/herdr-agent-usage/internal/pathutil"
 )
 
 func grokHome() string {

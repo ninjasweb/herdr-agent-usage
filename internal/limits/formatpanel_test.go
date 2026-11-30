@@ -9,7 +9,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
 )
 
 var wide = PanelLayout{Columns: 60, Rows: 9999, Color: false}
@@ -382,5 +382,30 @@ func codexProfileSample(accountLabel string, usedPct float64) ProviderLimits {
 		Primary:      &LimitWindow{UsedPercentage: usedPct, ResetsAt: &r1, WindowMinutes: &wm1},
 		Source:       "codex rollout",
 		FetchedAtMs:  1_700_000_000_000,
+	}
+}
+
+func TestFormatProviderBlock_CustomWindowTagOverridesDuration(t *testing.T) {
+	wm := 10080
+	p := ProviderLimits{
+		ProviderID: "custom",
+		Label:      "Custom",
+		Primary:    &LimitWindow{UsedPercentage: 25, WindowMinutes: &wm, Tag: "gem"},
+		Secondary:  &LimitWindow{UsedPercentage: 50, WindowMinutes: &wm, Tag: "3p"},
+	}
+	rich := FormatProviderBlock(p, wide, 1_700_000_000_000)
+	for _, want := range []string{"gem", "75% left", "3p", "50% left"} {
+		if !strings.Contains(rich, want) {
+			t.Fatalf("rich output missing %q:\n%s", want, rich)
+		}
+	}
+	compact := FormatLimitsPanel([]ProviderLimits{p, p, p}, 1_700_000_000_000, PanelLayout{Columns: 60, Rows: 9, Color: false})
+	for _, want := range []string{"gem ", "75%", "3p ", "50%"} {
+		if !strings.Contains(compact, want) {
+			t.Fatalf("compact output missing %q:\n%s", want, compact)
+		}
+	}
+	if strings.Contains(compact, "7d") {
+		t.Fatalf("compact output should use custom tags instead of 7d:\n%s", compact)
 	}
 }

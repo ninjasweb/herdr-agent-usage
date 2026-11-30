@@ -8,8 +8,8 @@
 package opencode
 
 import (
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
-	"github.com/senna-lang/herdr-agent-usage/internal/provider"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/provider"
 )
 
 // Provider is the OpenCode UsageProvider.

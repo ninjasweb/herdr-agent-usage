@@ -3,7 +3,7 @@
  */
 package opencode
 
-import "github.com/senna-lang/herdr-agent-usage/internal/core"
+import "github.com/ninjasweb/herdr-agent-usage/internal/core"
 
 // ToContextUsage attaches windowTokens for known models.
 func ToContextUsage(usage MessageUsage) core.ContextUsage {

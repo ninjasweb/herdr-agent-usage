@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/provider"
+	"github.com/ninjasweb/herdr-agent-usage/internal/provider"
 )
 
 func writeUsageRollout(t *testing.T, home, sessionID, dayRel, cwd string, mtime time.Time, contextTokens, windowTokens int) string {

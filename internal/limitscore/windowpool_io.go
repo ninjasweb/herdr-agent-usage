@@ -3,7 +3,7 @@
  */
 package limitscore
 
-import "github.com/senna-lang/herdr-agent-usage/internal/providers/omp"
+import "github.com/ninjasweb/herdr-agent-usage/internal/providers/omp"
 
 // ObserveAccountWindows returns every rate-limit observation available on
 // this machine.

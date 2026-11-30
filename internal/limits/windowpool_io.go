@@ -5,7 +5,7 @@
  */
 package limits
 
-import "github.com/senna-lang/herdr-agent-usage/internal/limitscore"
+import "github.com/ninjasweb/herdr-agent-usage/internal/limitscore"
 
 var ObserveAccountWindows = limitscore.ObserveAccountWindows
 

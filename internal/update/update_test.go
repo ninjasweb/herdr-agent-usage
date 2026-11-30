@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/herdrcli"
-	"github.com/senna-lang/herdr-agent-usage/internal/limits"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/claude"
+	"github.com/ninjasweb/herdr-agent-usage/internal/herdrcli"
+	"github.com/ninjasweb/herdr-agent-usage/internal/limits"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/claude"
 	_ "modernc.org/sqlite"
 )
 

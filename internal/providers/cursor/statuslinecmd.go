@@ -9,7 +9,7 @@
 package cursor
 
 import (
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
 )
 
 // RunStatusLineIn records one statusLine payload and returns the line to render.

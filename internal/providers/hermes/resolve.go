@@ -23,7 +23,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
 	_ "modernc.org/sqlite"
 )
 

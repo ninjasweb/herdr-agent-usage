@@ -6,7 +6,7 @@ package grok
 import (
 	"os"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
 )
 
 // ResolveUsageForGrok resolves usage from session id and/or cwd.

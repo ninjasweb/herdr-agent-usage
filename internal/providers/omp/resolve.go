@@ -8,9 +8,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
-	"github.com/senna-lang/herdr-agent-usage/internal/fsutil"
-	"github.com/senna-lang/herdr-agent-usage/internal/provider"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/fsutil"
+	"github.com/ninjasweb/herdr-agent-usage/internal/provider"
 )
 
 const tailScanBytes = 1024 * 1024

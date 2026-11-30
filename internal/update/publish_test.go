@@ -6,8 +6,8 @@ package update
 import (
 	"testing"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
-	"github.com/senna-lang/herdr-agent-usage/internal/limits"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/limits"
 )
 
 func intp(v int) *int { return &v }

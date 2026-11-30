@@ -8,14 +8,14 @@ import (
 	"os"
 	"time"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/core"
-	"github.com/senna-lang/herdr-agent-usage/internal/herdrcli"
-	"github.com/senna-lang/herdr-agent-usage/internal/limits"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/claude"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/codex"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/grok"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/opencode"
+	"github.com/ninjasweb/herdr-agent-usage/internal/core"
+	"github.com/ninjasweb/herdr-agent-usage/internal/herdrcli"
+	"github.com/ninjasweb/herdr-agent-usage/internal/limits"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/claude"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/codex"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/grok"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/opencode"
 )
 
 // findClaudeProfile looks up one resolved profile by provider id.
@@ -336,6 +336,7 @@ func RunUpdateForPane(paneID string, force bool) {
 		writeLimitBandTokens(pane.Tokens, paneID, "", -1, force, false)
 		writeWindowBandTokens(pane.Tokens, paneID, nil, false)
 		writeMetadataToken(pane.Tokens, paneID, "provider", *pane.Agent, force, retainExistingOnEmpty)
+		writeAgentBadgeTokens(pane.Tokens, paneID, *pane.Agent, *pane.Agent, force, retainExistingOnEmpty)
 		writeMetadataToken(pane.Tokens, paneID, "context", "", force, false)
 		writeMetadataToken(pane.Tokens, paneID, "context_meter", "", force, false)
 		writeCacheHitTokens(pane.Tokens, paneID, "", 0, force, false)
@@ -369,7 +370,9 @@ func RunUpdateForPane(paneID string, force bool) {
 		writeMetadataToken(pane.Tokens, paneID, "limit", "", force, retainExistingOnEmpty)
 		writeLimitBandTokens(pane.Tokens, paneID, "", -1, force, retainExistingOnEmpty)
 		writeWindowBandTokens(pane.Tokens, paneID, nil, retainExistingOnEmpty)
-		writeMetadataToken(pane.Tokens, paneID, "provider", formatSidebarProvider(*pane.Agent, p.AgentID(), snapshot), force, retainExistingOnEmpty)
+		unresolvedProvider := formatSidebarProvider(*pane.Agent, p.AgentID(), snapshot)
+		writeMetadataToken(pane.Tokens, paneID, "provider", unresolvedProvider, force, retainExistingOnEmpty)
+		writeAgentBadgeTokens(pane.Tokens, paneID, *pane.Agent, unresolvedProvider, force, retainExistingOnEmpty)
 		writeMetadataToken(pane.Tokens, paneID, "context", "", force, retainExistingOnEmpty)
 		writeMetadataToken(pane.Tokens, paneID, "context_meter", "", force, retainExistingOnEmpty)
 		writeCacheHitTokens(pane.Tokens, paneID, "", 0, force, retainExistingOnEmpty)
@@ -463,6 +466,7 @@ func RunUpdateForPane(paneID string, force bool) {
 	// Stands in for Herdr's `agent` token so a pay-as-you-go pane names the
 	// backend it is actually billing ("deepseek") instead of the harness.
 	writeMetadataToken(pane.Tokens, paneID, "provider", providerText, force, retainExistingOnEmpty)
+	writeAgentBadgeTokens(pane.Tokens, paneID, *pane.Agent, providerText, force, retainExistingOnEmpty)
 
 	// Context tokens: claude is read from its resolved profile's own transcript
 	// root (bypassing the registry's default-root lookup) so a non-default

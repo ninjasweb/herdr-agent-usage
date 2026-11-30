@@ -13,15 +13,15 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/herdrcli"
-	"github.com/senna-lang/herdr-agent-usage/internal/limits"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/antigravity"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/claude"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/cursor"
-	"github.com/senna-lang/herdr-agent-usage/internal/ratelimit"
-	"github.com/senna-lang/herdr-agent-usage/internal/setup"
-	"github.com/senna-lang/herdr-agent-usage/internal/update"
-	"github.com/senna-lang/herdr-agent-usage/internal/updatecheck"
+	"github.com/ninjasweb/herdr-agent-usage/internal/herdrcli"
+	"github.com/ninjasweb/herdr-agent-usage/internal/limits"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/antigravity"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/claude"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/cursor"
+	"github.com/ninjasweb/herdr-agent-usage/internal/ratelimit"
+	"github.com/ninjasweb/herdr-agent-usage/internal/setup"
+	"github.com/ninjasweb/herdr-agent-usage/internal/update"
+	"github.com/ninjasweb/herdr-agent-usage/internal/updatecheck"
 	"golang.org/x/term"
 )
 
@@ -303,6 +303,12 @@ func collectSnapshot(nowMs int64, activeOnly, includeActivity bool) panelSnapsho
 	var panesOK bool
 	if activeOnly || includeActivity {
 		snaps, panesOK = openPaneSnapshots()
+		// openPaneSnapshots can take several seconds across many panes; advance
+		// nowMs so fresh statusLine snapshots written during that call are not
+		// treated as future timestamps.
+		if current := time.Now().UnixMilli(); current > nowMs {
+			nowMs = current
+		}
 	}
 	opts := limits.DefaultCollectOptions()
 	if activeOnly {

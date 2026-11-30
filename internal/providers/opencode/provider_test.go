@@ -6,7 +6,7 @@ package opencode
 import (
 	"testing"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/provider"
+	"github.com/ninjasweb/herdr-agent-usage/internal/provider"
 )
 
 func TestProvider_AgentID(t *testing.T) {

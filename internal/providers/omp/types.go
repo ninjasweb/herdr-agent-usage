@@ -3,7 +3,7 @@
  */
 package omp
 
-import "github.com/senna-lang/herdr-agent-usage/internal/core"
+import "github.com/ninjasweb/herdr-agent-usage/internal/core"
 
 // SessionUsage is the latest assistant usage row from an OMP session.
 type SessionUsage struct {

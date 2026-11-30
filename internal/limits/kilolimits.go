@@ -26,7 +26,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/kilo"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/kilo"
 )
 
 // kiloMonthlyWindowMinutes is a calendar month's worth of minutes, used only

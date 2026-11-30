@@ -19,7 +19,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/devin"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/devin"
 )
 
 // devinCredentials writes one credentials.toml holding a login.

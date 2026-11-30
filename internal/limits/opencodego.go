@@ -13,7 +13,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/planlabels"
+	"github.com/ninjasweb/herdr-agent-usage/internal/planlabels"
 	_ "modernc.org/sqlite"
 )
 

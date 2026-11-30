@@ -17,9 +17,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/claude"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/grok"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/omp"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/claude"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/grok"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/omp"
 )
 
 // collectFileHarnessAPIUsage builds blocks for every file-backed harness that

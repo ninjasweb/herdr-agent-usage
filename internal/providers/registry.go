@@ -11,18 +11,20 @@ package providers
 
 import (
 	"slices"
+	"strings"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/provider"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/antigravity"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/claude"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/codex"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/cursor"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/devin"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/grok"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/hermes"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/kilo"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/omp"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/opencode"
+	"github.com/ninjasweb/herdr-agent-usage/internal/provider"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/antigravity"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/claude"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/codex"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/cursor"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/devin"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/gemini"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/grok"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/hermes"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/kilo"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/omp"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/opencode"
 )
 
 // Capability describes a limits/billing-relevant trait of a provider. This is
@@ -61,10 +63,16 @@ const (
 	CapSubscriptionOnly
 )
 
-// Registration pairs one provider with its declared capabilities.
+// DefaultBadgeIcon is the fallback sidebar glyph for agents not present in
+// Registrations.
+const DefaultBadgeIcon = "▪"
+
+// Registration pairs one provider with its declared capabilities and display metadata.
 type Registration struct {
 	Provider     provider.UsageProvider
 	Capabilities []Capability
+	BadgeIcon    string
+	Aliases      []string
 }
 
 // Has reports whether this registration declares cap.
@@ -79,17 +87,18 @@ func (r Registration) Has(cap Capability) bool {
 // the matching internal/limits table is caught by that table's own
 // exhaustiveness test (see internal/limits/provider_contract_test.go).
 var Registrations = []Registration{
-	{antigravity.Provider, []Capability{CapOwnsSubscriptionQuota}},
-	{claude.Provider, []Capability{CapOwnsSubscriptionQuota}},
-	{codex.Provider, []Capability{CapOwnsSubscriptionQuota}},
-	{cursor.Provider, []Capability{CapContextOnly}},
-	{devin.Provider, []Capability{CapOwnsSubscriptionQuota, CapSubscriptionOnly}},
-	{grok.Provider, []Capability{CapOwnsSubscriptionQuota}},
-	{hermes.Provider, []Capability{CapContextOnly}},
-	{kilo.Provider, []Capability{CapOwnsSubscriptionQuota}},
-	{omp.Provider, []Capability{CapRoutesToCollector}},
-	{omp.PiProvider, []Capability{CapRoutesToCollector}},
-	{opencode.Provider, []Capability{CapOwnsSubscriptionQuota}},
+	{Provider: antigravity.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: "◈", Aliases: []string{"antigravity"}},
+	{Provider: claude.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: "✦"},
+	{Provider: codex.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: "⬢"},
+	{Provider: cursor.Provider, Capabilities: []Capability{CapContextOnly}, BadgeIcon: DefaultBadgeIcon},
+	{Provider: devin.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota, CapSubscriptionOnly}, BadgeIcon: DefaultBadgeIcon},
+	{Provider: gemini.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota, CapSubscriptionOnly}, BadgeIcon: "✧"},
+	{Provider: grok.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: DefaultBadgeIcon},
+	{Provider: hermes.Provider, Capabilities: []Capability{CapContextOnly}, BadgeIcon: "⚡"},
+	{Provider: kilo.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: DefaultBadgeIcon},
+	{Provider: omp.Provider, Capabilities: []Capability{CapRoutesToCollector}, BadgeIcon: DefaultBadgeIcon},
+	{Provider: omp.PiProvider, Capabilities: []Capability{CapRoutesToCollector}, BadgeIcon: DefaultBadgeIcon},
+	{Provider: opencode.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: "◩"},
 }
 
 // All registered providers.
@@ -101,6 +110,26 @@ func allProviders() []provider.UsageProvider {
 		out[i] = r.Provider
 	}
 	return out
+}
+
+// FindRegistration returns the Registration matching agentID (case-insensitive,
+// including declared Aliases).
+func FindRegistration(agentID string) (Registration, bool) {
+	normalized := strings.ToLower(strings.TrimSpace(agentID))
+	if normalized == "" {
+		return Registration{}, false
+	}
+	for _, r := range Registrations {
+		if strings.EqualFold(r.Provider.AgentID(), normalized) {
+			return r, true
+		}
+		for _, alias := range r.Aliases {
+			if strings.EqualFold(alias, normalized) {
+				return r, true
+			}
+		}
+	}
+	return Registration{}, false
 }
 
 // FindProvider returns the provider for agentId, or nil when unregistered.

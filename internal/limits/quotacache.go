@@ -20,7 +20,7 @@ import (
 	"encoding/json"
 	"os"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/fsutil"
+	"github.com/ninjasweb/herdr-agent-usage/internal/fsutil"
 )
 
 type quotaCacheOutcome string

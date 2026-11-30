@@ -6,10 +6,10 @@ package limits
 
 import "strings"
 
-import "github.com/senna-lang/herdr-agent-usage/internal/providers/claude"
-import "github.com/senna-lang/herdr-agent-usage/internal/providers/codex"
-import "github.com/senna-lang/herdr-agent-usage/internal/providers/grok"
-import "github.com/senna-lang/herdr-agent-usage/internal/providers/opencode"
+import "github.com/ninjasweb/herdr-agent-usage/internal/providers/claude"
+import "github.com/ninjasweb/herdr-agent-usage/internal/providers/codex"
+import "github.com/ninjasweb/herdr-agent-usage/internal/providers/grok"
+import "github.com/ninjasweb/herdr-agent-usage/internal/providers/opencode"
 
 // ActiveProviderFilter builds the CollectOptions.Only filter from a pane
 // query result. When the query failed (paneQueryOK=false) it returns nil —

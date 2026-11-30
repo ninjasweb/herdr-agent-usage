@@ -3,7 +3,7 @@
  */
 package provider
 
-import "github.com/senna-lang/herdr-agent-usage/internal/core"
+import "github.com/ninjasweb/herdr-agent-usage/internal/core"
 
 // AgentSession carries herdr's pane get agent_session verbatim.
 // Interpreting kind/value (UUID vs path, etc.) is the provider's job.

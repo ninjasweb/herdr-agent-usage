@@ -11,7 +11,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/herdrcli"
+	"github.com/ninjasweb/herdr-agent-usage/internal/herdrcli"
 )
 
 func TestRepublishOpenAgentPanesWith_UpdatesEachListedPane(t *testing.T) {

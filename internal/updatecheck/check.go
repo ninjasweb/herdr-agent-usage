@@ -11,8 +11,8 @@ import (
 )
 
 const (
-	latestReleaseURL = "https://api.github.com/repos/senna-lang/herdr-agent-usage/releases/latest"
-	releasePageURL   = "https://github.com/senna-lang/herdr-agent-usage/releases/latest"
+	latestReleaseURL = "https://api.github.com/repos/ninjasweb/herdr-agent-usage/releases/latest"
+	releasePageURL   = "https://github.com/ninjasweb/herdr-agent-usage/releases/latest"
 )
 
 // Release is the subset of a GitHub Release needed for the check.

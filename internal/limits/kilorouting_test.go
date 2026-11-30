@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/kilo"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/kilo"
 )
 
 // kiloSessionSchema is the slice of Kilo's session store these tests read: the

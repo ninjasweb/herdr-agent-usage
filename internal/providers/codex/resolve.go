@@ -3,7 +3,7 @@
  */
 package codex
 
-import "github.com/senna-lang/herdr-agent-usage/internal/fsutil"
+import "github.com/ninjasweb/herdr-agent-usage/internal/fsutil"
 
 const tailScanBytes = 512 * 1024
 

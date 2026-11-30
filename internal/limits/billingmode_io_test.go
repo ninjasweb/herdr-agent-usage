@@ -15,7 +15,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/grok"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/grok"
 )
 
 const ioTestCwd = "/tmp/herdr-usage-smoke-cwd"

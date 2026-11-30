@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/fsutil"
-	"github.com/senna-lang/herdr-agent-usage/internal/planlabels"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/codex"
+	"github.com/ninjasweb/herdr-agent-usage/internal/fsutil"
+	"github.com/ninjasweb/herdr-agent-usage/internal/planlabels"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/codex"
 )
 
 const codexTailScanBytes = 512 * 1024

@@ -28,7 +28,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/devin"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/devin"
 )
 
 // devinDailyWindowMinutes / devinWeeklyWindowMinutes are display hints for

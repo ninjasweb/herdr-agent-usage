@@ -4,7 +4,7 @@
  */
 package limits
 
-import "github.com/senna-lang/herdr-agent-usage/internal/providers"
+import "github.com/ninjasweb/herdr-agent-usage/internal/providers"
 
 // OpenPaneSnapshot is one open agent pane used for share aggregation.
 type OpenPaneSnapshot struct {

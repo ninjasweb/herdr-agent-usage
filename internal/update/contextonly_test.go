@@ -7,7 +7,7 @@ package update
 import (
 	"testing"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/limits"
+	"github.com/ninjasweb/herdr-agent-usage/internal/limits"
 )
 
 // A provider that owns no quota has no ProviderLimits, and without positive

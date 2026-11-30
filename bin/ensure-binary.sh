@@ -29,7 +29,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-REPO="senna-lang/herdr-agent-usage"
+REPO="ninjasweb/herdr-agent-usage"
 # The manifest is the source of truth for a checkout's version: locally built
 # binaries intentionally do not receive release ldflags (see
 # bin/run-update-check.sh).

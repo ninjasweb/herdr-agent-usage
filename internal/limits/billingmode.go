@@ -23,12 +23,12 @@ import (
 	"encoding/json"
 	"strings"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/limitscore"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers"
-	claudeprovider "github.com/senna-lang/herdr-agent-usage/internal/providers/claude"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/codex"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/grok"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/opencode"
+	"github.com/ninjasweb/herdr-agent-usage/internal/limitscore"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers"
+	claudeprovider "github.com/ninjasweb/herdr-agent-usage/internal/providers/claude"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/codex"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/grok"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/opencode"
 )
 
 // BillingMode classifies how a pane/account is billed.

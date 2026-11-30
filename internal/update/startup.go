@@ -11,7 +11,7 @@
  */
 package update
 
-import "github.com/senna-lang/herdr-agent-usage/internal/herdrcli"
+import "github.com/ninjasweb/herdr-agent-usage/internal/herdrcli"
 
 // RepublishOpenAgentPanes restores sidebar tokens for every open agent pane.
 func RepublishOpenAgentPanes() {

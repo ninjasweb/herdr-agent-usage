@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/limits"
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/claude"
-	"github.com/senna-lang/herdr-agent-usage/internal/ratelimit"
-	"github.com/senna-lang/herdr-agent-usage/internal/setup"
+	"github.com/ninjasweb/herdr-agent-usage/internal/limits"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/claude"
+	"github.com/ninjasweb/herdr-agent-usage/internal/ratelimit"
+	"github.com/ninjasweb/herdr-agent-usage/internal/setup"
 )
 
 // TestNotificationsEnabledHonorsPluginConfig ensures both notification entrypoints

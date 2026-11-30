@@ -11,7 +11,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/fsutil"
+	"github.com/ninjasweb/herdr-agent-usage/internal/fsutil"
 )
 
 // RateLimitsInput is the statusLine rate_limits shape.

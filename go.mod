@@ -1,4 +1,4 @@
-module github.com/senna-lang/herdr-agent-usage
+module github.com/ninjasweb/herdr-agent-usage
 
 go 1.26.0
 

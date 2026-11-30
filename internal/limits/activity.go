@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/limitscore"
+	"github.com/ninjasweb/herdr-agent-usage/internal/limitscore"
 )
 
 // PaneTokenRow is one open pane's windowed token total.

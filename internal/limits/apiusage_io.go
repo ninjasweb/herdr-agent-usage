@@ -14,7 +14,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/providers/opencode"
+	"github.com/ninjasweb/herdr-agent-usage/internal/providers/opencode"
 	_ "modernc.org/sqlite"
 )
 

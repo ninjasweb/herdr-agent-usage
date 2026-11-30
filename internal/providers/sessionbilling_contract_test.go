@@ -11,7 +11,7 @@ package providers
 import (
 	"testing"
 
-	"github.com/senna-lang/herdr-agent-usage/internal/provider"
+	"github.com/ninjasweb/herdr-agent-usage/internal/provider"
 )
 
 func TestSessionBillingProviders_DoNotClaimSubscriptionQuota(t *testing.T) {
