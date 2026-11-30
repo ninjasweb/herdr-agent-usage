@@ -357,7 +357,7 @@ func postGeminiCodeAssist(token, method string, reqBody map[string]any) ([]byte,
 	}
 	switch {
 	case resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden:
-		return nil, fmt.Errorf("Google Code Assist rejected credential (HTTP %d)", resp.StatusCode)
+		return nil, fmt.Errorf("credential rejected by Google Code Assist (HTTP %d)", resp.StatusCode)
 	case resp.StatusCode < 200 || resp.StatusCode >= 300:
 		return nil, fmt.Errorf("HTTP %d", resp.StatusCode)
 	}
