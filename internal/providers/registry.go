@@ -97,7 +97,7 @@ var Registrations = []Registration{
 	{Provider: hermes.Provider, Capabilities: []Capability{CapContextOnly}, BadgeIcon: "⚡"},
 	{Provider: kilo.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: DefaultBadgeIcon},
 	{Provider: omp.Provider, Capabilities: []Capability{CapRoutesToCollector}, BadgeIcon: DefaultBadgeIcon},
-	{Provider: omp.PiProvider, Capabilities: []Capability{CapRoutesToCollector}, BadgeIcon: DefaultBadgeIcon},
+	{Provider: omp.PiProvider, Capabilities: []Capability{CapRoutesToCollector}, BadgeIcon: "π"},
 	{Provider: opencode.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: "◩"},
 }
 

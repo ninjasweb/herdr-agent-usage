@@ -33,6 +33,12 @@ func agentBadgeSlot(agent, providerText string) (tokenKey, value string) {
 		if icon == "" {
 			icon = providers.DefaultBadgeIcon
 		}
+		// Pi routes to the underlying model provider (e.g. "claude"), which
+		// would make its badge indistinguishable from Claude Code. Always
+		// label it as PI.
+		if reg.Provider.AgentID() == "pi" {
+			label = "PI"
+		}
 		return "agent_" + reg.Provider.AgentID(), icon + " " + label
 	}
 	return agentOtherTokenKey, providers.DefaultBadgeIcon + " " + label
