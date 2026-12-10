@@ -87,18 +87,18 @@ func (r Registration) Has(cap Capability) bool {
 // the matching internal/limits table is caught by that table's own
 // exhaustiveness test (see internal/limits/provider_contract_test.go).
 var Registrations = []Registration{
-	{Provider: antigravity.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: "◈", Aliases: []string{"antigravity"}},
-	{Provider: claude.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: "✦"},
-	{Provider: codex.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: "⬢"},
+	{Provider: antigravity.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: "Λ", Aliases: []string{"antigravity"}},
+	{Provider: claude.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: "✻"},
+	{Provider: codex.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: "⌬"},
 	{Provider: cursor.Provider, Capabilities: []Capability{CapContextOnly}, BadgeIcon: DefaultBadgeIcon},
 	{Provider: devin.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota, CapSubscriptionOnly}, BadgeIcon: DefaultBadgeIcon},
-	{Provider: gemini.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota, CapSubscriptionOnly}, BadgeIcon: "✧"},
+	{Provider: gemini.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota, CapSubscriptionOnly}, BadgeIcon: "✦"},
 	{Provider: grok.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: DefaultBadgeIcon},
-	{Provider: hermes.Provider, Capabilities: []Capability{CapContextOnly}, BadgeIcon: "⚡"},
+	{Provider: hermes.Provider, Capabilities: []Capability{CapContextOnly}, BadgeIcon: "☤"},
 	{Provider: kilo.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: DefaultBadgeIcon},
 	{Provider: omp.Provider, Capabilities: []Capability{CapRoutesToCollector}, BadgeIcon: DefaultBadgeIcon},
 	{Provider: omp.PiProvider, Capabilities: []Capability{CapRoutesToCollector}, BadgeIcon: "π"},
-	{Provider: opencode.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: "◩"},
+	{Provider: opencode.Provider, Capabilities: []Capability{CapOwnsSubscriptionQuota}, BadgeIcon: "▣"},
 }
 
 // All registered providers.

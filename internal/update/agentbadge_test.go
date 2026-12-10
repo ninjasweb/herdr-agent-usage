@@ -13,13 +13,13 @@ func TestAgentBadgeSlot_DerivesFromRegistry(t *testing.T) {
 		wantKey  string
 		wantVal  string
 	}{
-		{"claude", "claude", "agent_claude", "✦ claude"},
-		{"agy", "antigravity", "agent_agy", "◈ antigravity"},
-		{"antigravity", "antigravity", "agent_agy", "◈ antigravity"},
-		{"codex", "codex", "agent_codex", "⬢ codex"},
-		{"gemini", "gemini", "agent_gemini", "✧ gemini"},
-		{"opencode", "deepseek", "agent_opencode", "◩ deepseek"},
-		{"hermes", "hermes", "agent_hermes", "⚡ hermes"},
+		{"claude", "claude", "agent_claude", "✻ claude"},
+		{"agy", "antigravity", "agent_agy", "Λ antigravity"},
+		{"antigravity", "antigravity", "agent_agy", "Λ antigravity"},
+		{"codex", "codex", "agent_codex", "⌬ codex"},
+		{"gemini", "gemini", "agent_gemini", "✦ gemini"},
+		{"opencode", "deepseek", "agent_opencode", "▣ deepseek"},
+		{"hermes", "hermes", "agent_hermes", "☤ hermes"},
 		{"custom-cli", "", "agent_other", providers.DefaultBadgeIcon + " custom-cli"},
 		{"", "", "", ""},
 	}
@@ -45,12 +45,12 @@ func TestWriteAgentBadgeTokens_PublishesOneAndClearsStale(t *testing.T) {
 		},
 	}
 	current := map[string]string{
-		"agent_claude": "✦ claude",
+		"agent_claude": "✻ claude",
 	}
 	writeAgentBadgeTokensWith(writer, current, "pane-1", "gemini", "gemini", false, false)
 
-	if sets["agent_gemini"] != "✧ gemini" {
-		t.Fatalf("sets[agent_gemini] = %q, want ✧ gemini", sets["agent_gemini"])
+	if sets["agent_gemini"] != "✦ gemini" {
+		t.Fatalf("sets[agent_gemini] = %q, want ✦ gemini", sets["agent_gemini"])
 	}
 	if !clears["agent_claude"] {
 		t.Fatalf("expected stale agent_claude to be cleared, clears=%v", clears)
